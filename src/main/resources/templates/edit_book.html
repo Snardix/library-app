@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Редактировать книгу</title>
+</head>
+<body>
+<h2>Редактировать книгу</h2>
+<form th:action="@{/books/edit}" method="post" th:object="${book}">
+    <input type="hidden" th:field="*{id}">
+    <input type="text" th:field="*{title}" placeholder="Название" required>
+    <input type="text" th:field="*{author}" placeholder="Автор" required>
+    <input type="text" th:field="*{isbn}" placeholder="ISBN" required>
+    <button type="submit">Сохранить</button>
+</form>
+<a href="/">← Назад</a>
+</body>
+</html>

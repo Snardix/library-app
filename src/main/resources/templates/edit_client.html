@@ -1,0 +1,17 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Редактировать клиента</title>
+</head>
+<body>
+<h2>Редактировать клиента</h2>
+<form th:action="@{/clients/edit}" method="post" th:object="${client}">
+    <input type="hidden" th:field="*{id}">
+    <input type="text" th:field="*{fullName}" placeholder="ФИО" required>
+    <input type="date" th:field="*{birthDate}" required>
+    <button type="submit">Сохранить</button>
+</form>
+<a href="/">← Назад</a>
+</body>
+</html>

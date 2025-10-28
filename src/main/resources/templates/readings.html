@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Читающие клиенты</title>
+</head>
+<body>
+<h1>📖 Кто что читает</h1>
+
+<h3>Выдать книгу клиенту</h3>
+<form th:action="@{/readings/add}" method="post">
+    <select name="clientId" required>
+        <option value="">-- Клиент --</option>
+        <option th:each="c : ${clients}" th:value="${c.id}" th:text="${c.fullName}"></option>
+    </select>
+    <select name="bookId" required>
+        <option value="">-- Книга --</option>
+        <option th:each="b : ${books}" th:value="${b.id}" th:text="${b.title}"></option>
+    </select>
+    <button type="submit">Выдать</button>
+</form>
+
+<hr>
+
+<table border="1">
+    <tr>
+        <th>ФИО</th><th>Дата рождения</th>
+        <th>Книга</th><th>Автор</th><th>ISBN</th><th>Дата взятия</th>
+    </tr>
+    <tr th:each="r : ${records}">
+        <td th:text="${r.clientFullName}"></td>
+        <td th:text="${r.clientBirthDate}"></td>
+        <td th:text="${r.bookTitle}"></td>
+        <td th:text="${r.bookAuthor}"></td>
+        <td th:text="${r.bookIsbn}"></td>
+        <td th:text="${r.takenAt}"></td>
+    </tr>
+</table>
+
+<a href="/">← Назад</a>
+</body>
+</html>

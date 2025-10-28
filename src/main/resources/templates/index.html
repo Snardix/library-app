@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Библиотека</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+<h1>📚 Библиотека</h1>
+
+<!-- === Книги === -->
+<h2>Книги</h2>
+<table border="1">
+    <tr><th>Название</th><th>Автор</th><th>ISBN</th><th>Действия</th></tr>
+    <tr th:each="book : ${bookPage.content}">
+        <td th:text="${book.title}"></td>
+        <td th:text="${book.author}"></td>
+        <td th:text="${book.isbn}"></td>
+        <td>
+            <a th:href="@{/books/edit/{id}(id=${book.id})}">✏️</a>
+            <a th:href="@{/books/delete/{id}(id=${book.id})}" onclick="return confirm('Удалить книгу?')">🗑️</a>
+        </td>
+    </tr>
+</table>
+
+<!-- Навигация по страницам -->
+<div class="pagination" style="margin-top:10px;">
+    <span th:if="${bookPage.hasPrevious()}">
+        <a th:href="@{/(page=${currentPage - 1}, size=${bookPage.size})}">← Предыдущая</a>
+    </span>
+
+    <span th:each="i : ${#numbers.sequence(0, totalPages - 1)}">
+        <a th:href="@{/(page=${i}, size=${bookPage.size})}"
+           th:text="${i + 1}"
+           th:classappend="${i == currentPage} ? 'active' : ''"
+           style="margin:0 3px;"></a>
+    </span>
+
+    <span th:if="${bookPage.hasNext()}">
+        <a th:href="@{/(page=${currentPage + 1}, size=${bookPage.size})}">Следующая →</a>
+    </span>
+</div>
+
+<h3>Добавить книгу</h3>
+<form th:action="@{/books/add}" method="post" th:object="${newBook}">
+    <input type="text" th:field="*{title}" placeholder="Название" required>
+    <input type="text" th:field="*{author}" placeholder="Автор" required>
+    <input type="text" th:field="*{isbn}" placeholder="ISBN" required>
+    <button type="submit">Добавить</button>
+</form>
+
+<hr>
+
+<!-- === Клиенты === -->
+<h2>Клиенты</h2>
+<table border="1">
+    <tr><th>ФИО</th><th>Дата рождения</th><th>Действия</th></tr>
+    <tr th:each="client : ${clients}">
+        <td th:text="${client.fullName}"></td>
+        <td th:text="${client.birthDate}"></td>
+        <td>
+            <a th:href="@{/clients/edit/{id}(id=${client.id})}">✏️</a>
+            <a th:href="@{/clients/delete/{id}(id=${client.id})}" onclick="return confirm('Удалить клиента?')">🗑️</a>
+        </td>
+    </tr>
+</table>
+
+<h3>Добавить клиента</h3>
+<form th:action="@{/clients/add}" method="post" th:object="${newClient}">
+    <input type="text" th:field="*{fullName}" placeholder="ФИО" required>
+    <input type="date" th:field="*{birthDate}" required>
+    <button type="submit">Добавить</button>
+</form>
+
+<hr>
+
+<a href="/readings">📖 Список читающих клиентов</a>
+
+</body>
+</html>
